@@ -1,0 +1,30 @@
+name: Ejecución Programada cada 5 Minutos
+
+# Define cuándo se ejecutará este flujo de trabajo
+on:
+  schedule:
+    # Sintaxis cron: minuto hora dia_mes mes dia_semana
+    # '*/5 * * * *' significa cada 5 minutos
+    - cron: '*/5 * * * *'
+  
+  # Permite ejecutar el flujo de trabajo manualmente desde la interfaz de GitHub Actions
+  workflow_dispatch:
+
+jobs:
+  run-script:
+    runs-on: ubuntu-latest # Usaremos una máquina virtual con Ubuntu
+
+    steps:
+      # Paso 1: Descargar el código del repositorio a la máquina virtual
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      # Paso 2: Instalar y configurar Python
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12' # Versión de Python a utilizar
+
+      # Paso 3: Ejecutar tu script
+      - name: Ejecutar script de prueba
+        run: python script.py
